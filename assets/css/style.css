@@ -74,6 +74,7 @@ p{margin:0 0 1em}
 .h-md{font-size:clamp(1.5rem,2.6vw,2.2rem)}
 .lede{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--muted);max-width:60ch}
 .sec{padding:clamp(72px,10vw,140px) 0;position:relative}
+section[id]{scroll-margin-top:84px}
 .sec--dark{background:var(--ink);color:var(--cream)}
 .sec--dark .lede{color:var(--muted-d)}
 .sec--alt{background:var(--cream-2)}
@@ -289,12 +290,12 @@ body.menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
 .stag>*{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .stag.in>*{opacity:1;transform:none}
 .par{will-change:transform}
-.split .ch{display:inline-block;transform:translateY(100%);opacity:0;transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.split .schar{display:inline-block;transform:translateY(100%);opacity:0;transition:transform .9s var(--ease),opacity .9s var(--ease)}
 .split .wd{display:inline-block;overflow:hidden;vertical-align:bottom}
-.split.in .ch{transform:none;opacity:1}
+.split.in .schar{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  [data-rv],.stag>*,.split .ch{opacity:1 !important;transform:none !important;clip-path:none !important}
+  [data-rv],.stag>*,.split .schar{opacity:1 !important;transform:none !important;clip-path:none !important}
 }
 
 /* 7. SECTIONS ============================================================== */

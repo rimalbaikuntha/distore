@@ -13,6 +13,14 @@
   // A product with price === null is shown as "Price on WhatsApp" instead of a number.
   var hasPrice = function (p) { return typeof p.price === 'number' && p.price > 0; };
   var ASK = 'Price on WhatsApp';
+  // every photo has a 480px twin, so phones never download the 800px one
+  function pic(src, sizes, w, h, cls) {
+    var small = src.replace(/\.jpg$/, '-480.jpg');
+    return '<img src="' + src + '" srcset="' + small + ' 480w, ' + src + ' 800w" sizes="' + sizes + '"' +
+           (cls ? ' class="' + cls + '"' : '') +
+           (w ? ' width="' + w + '" height="' + h + '"' : '') +
+           ' loading="lazy" decoding="async"';
+  }
   var esc = function (s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -156,7 +164,7 @@
       var words = el.textContent.trim().split(/\s+/);
       el.innerHTML = words.map(function (w, wi) {
         var chars = w.split('').map(function (c, i) {
-          return '<span class="ch" style="transition-delay:' + ((wi * 0.05) + (i * 0.028)) + 's">' + esc(c) + '</span>';
+          return '<span class="schar" style="transition-delay:' + ((wi * 0.05) + (i * 0.028)) + 's">' + esc(c) + '</span>';
         }).join('');
         return '<span class="wd">' + chars + '</span>';
       }).join(' ');
@@ -245,7 +253,8 @@
     return '' +
     '<article class="card" data-id="' + p.id + '" data-cat="' + esc(p.cat) + '">' +
       '<div class="card__media">' + badge +
-        '<img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">' +
+        pic(p.img, '(max-width:600px) 46vw, (max-width:1100px) 32vw, 300px', 800, 1000) +
+          ' alt="' + esc(p.alt) + '">' +
         '<div class="card__ov">' +
           '<button class="btn btn--light js-view" type="button"><span>Details</span></button>' +
           '<button class="btn btn--brass js-add" type="button"><span>Add to cart</span></button>' +
@@ -309,7 +318,8 @@
       : '<p class="modal__price ask">' + ASK + '</p>';
     var mBtn = hasPrice(p) ? 'Add to cart \u00b7 ' + money(p.price) : 'Add to cart';
     $('#modalBody').innerHTML = '' +
-      '<div class="modal__media"><img src="' + p.img + '" alt="' + esc(p.alt) + '"></div>' +
+      '<div class="modal__media">' + pic(p.img, '(max-width:900px) 100vw, 500px', 800, 1000) +
+        ' alt="' + esc(p.alt) + '"></div>' +
       '<div class="modal__c">' +
         '<p class="kicker">' + esc(p.cat) + '</p>' +
         '<h3>' + esc(p.name) + '</h3>' +
@@ -414,7 +424,8 @@
       body.innerHTML = this.items.map(function (i) {
         var p = self.find(i.id);
         return '<div class="ci" data-id="' + p.id + '">' +
-          '<img src="' + p.img + '" alt="' + esc(p.alt) + '">' +
+          '<img src="' + p.img.replace(/\.jpg$/, '-480.jpg') + '" alt="' + esc(p.alt) +
+            '" width="78" height="92" loading="lazy" decoding="async">' +
           '<div><h4>' + esc(p.name) + '</h4><small>' + esc(p.color) + '</small>' +
             '<p class="ci__price' + (hasPrice(p) ? '' : ' ask') + '">' +
               (hasPrice(p) ? money(p.price * i.q) : ASK) + '</p>' +
@@ -586,7 +597,8 @@
   if (lookWrap) {
     lookWrap.innerHTML = LOOKBOOK.map(function (l, i) {
       return '<figure data-i="' + i + '" data-rv="zoom" data-delay="' + ((i % 3) * 0.08) + '">' +
-        '<img src="' + l.img + '" alt="' + esc(l.cap) + '" loading="lazy" decoding="async">' +
+        pic(l.img, '(max-width:600px) 92vw, (max-width:1100px) 46vw, 380px') +
+          ' alt="' + esc(l.cap) + '">' +
         '<figcaption>' + esc(l.cap) + '</figcaption></figure>';
     }).join('');
     lookWrap.addEventListener('click', function (e) {
