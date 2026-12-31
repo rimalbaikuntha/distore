@@ -38,14 +38,11 @@
     if (!ch || typeof SLIDES === 'undefined') return null;
     ch.style.setProperty('--n', SLIDES.length);
 
-    var bgs = SLIDES.map(function (s, i) {
-      return '<div class="ch__bg' + (i ? '' : ' on') + '">' +
-             '<img src="' + (s.bg || s.img) + '" alt="" ' + (i ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">' +
-             '</div>';
-    }).join('');
-
     var shots = SLIDES.map(function (s, i) {
-      return '<img src="' + s.img + '" alt="' + esc(s.title) + '" class="' + (i ? '' : 'on') + '" ' +
+      var small = s.img.replace(/\.jpg$/, '-480.jpg');
+      return '<img src="' + s.img + '" srcset="' + small + ' 480w, ' + s.img + ' 800w"' +
+             ' sizes="(max-width:900px) 94vw, 400px" alt="' + esc(s.title) + '"' +
+             ' class="' + (i ? '' : 'on') + '" ' +
              (i ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">';
     }).join('');
 
@@ -55,24 +52,24 @@
 
     ch.innerHTML = '' +
       '<div class="stick">' +
-        '<div class="ch__bgs">' + bgs + '</div>' +
-        '<div class="wrap ch__inner">' +
-          '<div class="ch__txt">' +
-            '<p class="ch__kicker"><span class="sw" id="chKicker"></span></p>' +
+        '<span class="chap__glow" aria-hidden="true"></span>' +
+        '<div class="wrap chap__inner">' +
+          '<div class="chap__txt">' +
+            '<p class="chap__kicker"><span class="sw" id="chKicker"></span></p>' +
             '<h1 class="mega" id="chTitle"></h1>' +
-            '<p class="ch__lede"><span class="sw" id="chLede"></span></p>' +
-            '<div class="ch__cta sw" id="chCta"></div>' +
+            '<p class="chap__lede"><span class="sw" id="chLede"></span></p>' +
+            '<div class="chap__cta sw" id="chCta"></div>' +
           '</div>' +
-          '<figure class="ch__shot" id="chShot">' + shots +
+          '<figure class="chap__shot" id="chShot">' + shots +
             '<figcaption class="sw" id="chCap"></figcaption>' +
           '</figure>' +
         '</div>' +
-        '<div class="ch__ui">' +
+        '<div class="chap__ui">' +
           '<div>' +
-            '<div class="ch__num"><b id="chCur">01</b> / <span id="chTot">0' + SLIDES.length + '</span></div>' +
-            '<div class="ch__rail" id="chRail">' + rail + '</div>' +
+            '<div class="chap__num"><b id="chCur">01</b> / <span id="chTot">0' + SLIDES.length + '</span></div>' +
+            '<div class="chap__rail" id="chRail">' + rail + '</div>' +
           '</div>' +
-          '<div class="ch__hint"><i></i> Scroll</div>' +
+          '<div class="chap__hint"><i></i> Scroll</div>' +
         '</div>' +
       '</div>';
     return ch;
@@ -83,7 +80,6 @@
     if (!ch) return;
 
     var stick   = $('.stick', ch);
-    var bgEls   = $$('.chap__bg', ch);
     var shotEls = $$('#chShot img', ch);
     var railEls = $$('#chRail button', ch);
     var kicker = $('#chKicker'), title = $('#chTitle'), lede = $('#chLede'),
@@ -100,7 +96,6 @@
       title.innerHTML = lines(s.title).map(function (l, k) {
         return '<span class="ln"><span style="transition-delay:' + (k * 0.07) + 's">' + esc(l) + '</span></span>';
       }).join('');
-      bgEls.forEach(function (b, k) { b.classList.toggle('on', k === i); });
       shotEls.forEach(function (b, k) { b.classList.toggle('on', k === i); });
       railEls.forEach(function (b, k) { b.classList.toggle('on', k === i); });
       if (cur) cur.textContent = String(i + 1).padStart(2, '0');

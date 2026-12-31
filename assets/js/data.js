@@ -42,7 +42,6 @@ const SLIDES = [
     title: 'YOUR STYLE, OUR PRIORITY',
     text: 'Handbags, carry bags, wallets and suitcases \u2014 picked for women who actually use their bags. Synergy Road, Chitwan.',
     img: 'assets/img/products/bag-structured-black.jpg',
-    bg: 'assets/img/hero/bag-structured-black-bg.jpg',
     cta: { label: 'Shop all bags', href: '#shop' }
   },
   {
@@ -50,7 +49,6 @@ const SLIDES = [
     title: 'FLAT 15% OFF',
     text: 'Our festive offer is running now across handbags, wallets and suitcases. Grab it before it ends.',
     img: 'assets/img/editorial/poster-offer.jpg',
-    bg: 'assets/img/hero/poster-offer-bg.jpg',
     cta: { label: 'See the offer', href: '#shop' }
   },
   {
@@ -58,7 +56,6 @@ const SLIDES = [
     title: 'DRESSED FOR THE NIGHT',
     text: 'Clutches and small evening bags that finish an outfit instead of competing with it.',
     img: 'assets/img/products/bag-pearl-clutch.jpg',
-    bg: 'assets/img/hero/bag-pearl-clutch-bg.jpg',
     cta: { label: 'Shop evening bags', href: '#shop' }
   },
   {
@@ -66,7 +63,6 @@ const SLIDES = [
     title: 'BUILT FOR THE DAY',
     text: 'Roomy carry bags and totes that take a laptop, a tiffin and a change of plan.',
     img: 'assets/img/products/bag-monogram-tote.jpg',
-    bg: 'assets/img/hero/bag-monogram-tote-bg.jpg',
     cta: { label: 'Shop carry bags', href: '#shop' }
   },
   {
@@ -74,7 +70,6 @@ const SLIDES = [
     title: 'FIND US AT SYNERGY CHOWK',
     text: 'Bharatpur-10, Chitwan \u2014 near Birendra Campus Chowk. Come try every bag in daylight.',
     img: 'assets/img/editorial/store-location.jpg',
-    bg: 'assets/img/hero/store-location-bg.jpg',
     cta: { label: 'Store & directions', href: '#visit' }
   }
 ];

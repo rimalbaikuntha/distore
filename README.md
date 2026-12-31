@@ -50,8 +50,12 @@ your phone will sharpen the whole site — see below.
 
 The hero is a **scroll-pinned chapter sequence**: one tall section that stays
 fixed while you scroll through it, swapping headline, photo and colour palette
-at each step. Scroll depth is set by the number of entries in `SLIDES` — five
-slides means five screens of scrolling.
+at each step. Scroll depth is set by the number of entries in `SLIDES`.
+
+Each chapter shows **one** photo, in a frame beside the text, on a solid brand
+colour with a soft glow behind it. There is deliberately no photo behind the
+photo — the images from Instagram are only 640px, and the earlier attempt to
+hide that with a blurred copy of the same image just looked like a duplicate.
 
 - **Palette per chapter** — `TONES` at the top of `motion.js`. Each chapter gets
   a background, text colour and accent, cross-fading over 0.9s.
