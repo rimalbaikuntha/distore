@@ -64,13 +64,6 @@ const SLIDES = [
     text: 'Roomy carry bags and totes that take a laptop, a tiffin and a change of plan.',
     img: 'assets/img/products/bag-monogram-tote.jpg',
     cta: { label: 'Shop carry bags', href: '#shop' }
-  },
-  {
-    kicker: 'Visit The Store',
-    title: 'FIND US AT SYNERGY CHOWK',
-    text: 'Bharatpur-10, Chitwan \u2014 near Birendra Campus Chowk. Come try every bag in daylight.',
-    img: 'assets/img/editorial/store-location.jpg',
-    cta: { label: 'Store & directions', href: '#visit' }
   }
 ];
 
@@ -222,7 +215,6 @@ const LOOKBOOK = [
   { img: 'assets/img/editorial/poster-range.jpg',            cap: 'Bags, wallets, suitcases' },
   { img: 'assets/img/products/bag-ivory-tophandle.jpg',      cap: 'Inside the shop' },
   { img: 'assets/img/products/bag-pleated-maroon.jpg',       cap: 'Pleated maroon' },
-  { img: 'assets/img/editorial/store-location.jpg',          cap: 'Near Birendra Campus Chowk' },
   { img: 'assets/img/products/bag-chain-black.jpg',          cap: 'On the shelf' }
 ];
 
