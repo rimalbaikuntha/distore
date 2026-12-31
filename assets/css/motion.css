@@ -1,0 +1,223 @@
+/* ==========================================================================
+   DI BAG HOUSE — motion.css
+   The animation layer. Loads after style.css.
+   1. Easings  2. Pinned chapters  3. Mega type  4. Tilt cards
+   5. Dock  6. Menu reveal  7. Micro-animations  8. Reduced motion
+   ========================================================================== */
+
+:root{
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --tone-bg:var(--ink);
+  --tone-fg:var(--cream);
+  --tone-ac:var(--orange);
+}
+
+/* 1. PINNED CHAPTER HERO =================================================== */
+.ch{position:relative;height:calc(100svh * var(--n,5));background:var(--ink)}
+.ch .stick{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:flex;align-items:center;
+  background:var(--tone-bg);color:var(--tone-fg);
+  transition:background-color .9s var(--ease-in-out),color .9s var(--ease-in-out);
+}
+
+/* backdrop stack: one layer per chapter, cross-faded */
+.ch__bgs{position:absolute;inset:0;z-index:0}
+.ch__bg{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity 1.1s var(--ease-in-out);
+  will-change:opacity;
+}
+.ch__bg.on{opacity:1}
+.ch__bg img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(var(--z,1.16));
+  filter:blur(26px) saturate(1.3) brightness(.52);
+  transition:transform .6s linear;
+  will-change:transform;
+}
+.ch__bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(104deg,rgba(11,19,16,.9) 0%,rgba(11,19,16,.66) 48%,rgba(11,19,16,.42) 100%);
+}
+.tone-cream .ch__bg::after{
+  background:linear-gradient(104deg,rgba(248,245,239,.93) 0%,rgba(248,245,239,.74) 48%,rgba(248,245,239,.5) 100%);
+}
+.tone-green .ch__bg::after{
+  background:linear-gradient(104deg,rgba(1,86,40,.93) 0%,rgba(2,116,54,.7) 48%,rgba(2,147,68,.46) 100%);
+}
+
+.ch__inner{
+  position:relative;z-index:3;width:100%;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:center;
+}
+
+/* the sharp photo beside the type */
+.ch__shot{
+  margin:0;position:relative;justify-self:end;width:100%;max-width:400px;
+  aspect-ratio:3/4;max-height:62svh;border-radius:8px;overflow:hidden;
+  box-shadow:0 60px 110px -50px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.12);
+  transform:translateY(var(--shotY,0px)) scale(var(--shotS,1));
+  will-change:transform;
+}
+.ch__shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-in-out)}
+.ch__shot img.on{opacity:1}
+.ch__shot figcaption{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 18px 15px;color:#fff;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  background:linear-gradient(to top,rgba(11,19,16,.92),transparent);
+}
+
+/* text column: words swap with a lift */
+.ch__txt{max-width:660px}
+.ch__kicker{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;
+  color:var(--tone-ac);margin:0 0 20px;display:flex;align-items:center;gap:12px;
+  transition:color .9s var(--ease-in-out);
+}
+.ch__kicker::before{content:'';width:34px;height:1px;background:currentColor;flex:none}
+.ch__lede{
+  font-size:clamp(1rem,1.5vw,1.2rem);max-width:48ch;margin:0 0 34px;opacity:.86;
+}
+.ch__cta{display:flex;flex-wrap:wrap;gap:14px}
+/* Buttons invert with the chapter tone, so they stay readable on the
+   cream chapter as well as the dark and green ones. */
+.ch__cta .btn--light{--bg:var(--tone-fg);--fg:var(--tone-bg)}
+.ch__cta .btn--ghost{--fg:var(--tone-fg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-fg) 28%,transparent)}
+.ch__cta .btn::after{background:var(--tone-ac)}
+.ch__cta .btn:hover{color:#fff}
+.tone-cream .ch__cta .btn:hover{color:#fff}
+
+/* every swapping element lifts out and back in */
+.sw{transition:opacity .4s var(--ease-in-out),transform .62s var(--out);display:block}
+.leaving .sw{opacity:0;transform:translateY(20px)}
+
+/* 2. MEGA TYPE ============================================================= */
+.mega{
+  font-family:var(--ff-display);font-weight:600;
+  font-size:min(8.4vw,15.5vh);line-height:.9;letter-spacing:-.04em;
+  margin:0 0 22px;text-wrap:balance;
+}
+.mega .ln{display:block;overflow:hidden}
+.mega .ln>span{display:block;transition:transform .8s var(--out),opacity .6s var(--ease-in-out)}
+.leaving .mega .ln>span{transform:translateY(100%);opacity:0}
+
+/* 3. CHAPTER UI ============================================================ */
+.ch__ui{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  padding:0 var(--gut) 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+}
+.ch__rail{display:flex;gap:9px;align-items:center;margin-top:12px}
+.ch__rail button{width:42px;height:3px;border-radius:2px;background:currentColor;opacity:.26;position:relative;overflow:hidden;transition:opacity .4s}
+.ch__rail button.on{opacity:.3}
+.ch__rail button i{position:absolute;inset:0;background:var(--tone-ac);transform:scaleX(var(--f,0));transform-origin:0 50%;transition:transform .15s linear}
+.ch__num{font-size:12px;letter-spacing:.2em;opacity:.7;font-variant-numeric:tabular-nums}
+.ch__num b{font-family:var(--ff-display);font-size:24px;font-weight:500;opacity:1}
+.ch__hint{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.7}
+.ch__hint i{width:1px;height:46px;background:currentColor;opacity:.35;position:relative;overflow:hidden}
+.ch__hint i::after{content:'';position:absolute;inset:0;background:var(--tone-ac);animation:drip 2.1s var(--ease-in-out) infinite}
+@keyframes drip{0%{opacity:1;transform:scaleY(0);transform-origin:50% 0}55%{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(1)}}
+
+/* 4. 3D TILT CARDS ========================================================= */
+.card__media{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  will-change:transform;transition:transform .45s var(--out);
+}
+.card:hover .card__media{transition:transform .16s linear}
+.card__media::before{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.34),transparent 60%);
+  mix-blend-mode:soft-light;transition:opacity .4s var(--ease-in-out);
+}
+.card:hover .card__media::before{opacity:1}
+
+/* magnetic buttons */
+.mag{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .4s var(--out)}
+.mag.pulling{transition:transform .14s linear}
+
+/* 5. DOCK ================================================================== */
+.dock{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:540;
+  transform:translateX(-50%) translateY(calc(100% + 36px));
+  display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;
+  background:var(--cream);border-radius:28px;
+  box-shadow:0 26px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(30,42,35,.08);
+  transition:transform .55s var(--out),opacity .4s;
+}
+.dock.up{transform:translateX(-50%) translateY(0)}
+.dock-jars{display:grid;grid-template-columns:repeat(6,66px);gap:2px}
+.dock-jars button{
+  display:grid;justify-items:center;gap:3px;padding:5px 0;border-radius:16px;
+  font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--text);
+  transition:background-color .3s,transform .2s var(--out);
+}
+.dock-jars button img{
+  width:42px;height:42px;object-fit:cover;border-radius:12px;
+  transition:transform .35s var(--out);
+}
+.dock-jars button:hover img{transform:translateY(-3px) scale(1.06)}
+.dock-jars button:active{transform:scale(.93)}
+.dock-jars button[aria-current="true"]{background:color-mix(in srgb,var(--green) 16%,transparent)}
+.dock-jars button[aria-current="true"] img{transform:scale(1.1) translateY(-2px)}
+.dock-wa{
+  display:flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 20px;
+  background:#25d366;color:#06331f;border-radius:20px;white-space:nowrap;
+  transition:transform .3s var(--out),filter .3s;
+}
+.dock-wa:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.dock-wa svg{width:23px;height:23px;fill:currentColor;animation:waWiggle 3.4s var(--ease-in-out) infinite}
+@keyframes waWiggle{0%,to{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.08)}55%{transform:rotate(10deg)}80%{transform:rotate(-4deg)}}
+.dock-wa span{display:grid;line-height:1.1;text-align:left}
+.dock-wa b{font-size:14px}
+.dock-wa small{opacity:.78;font-size:11px;font-weight:500}
+body.menu-open .dock,body.cart-open .dock{transform:translateX(-50%) translateY(calc(100% + 40px))}
+
+@media (max-width:860px){
+  .dock{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+    transform:translateY(calc(100% + 28px));display:grid;gap:8px;padding:8px;border-radius:24px}
+  .dock.up{transform:translateY(0)}
+  body.menu-open .dock,body.cart-open .dock{transform:translateY(calc(100% + 40px))}
+  .dock-jars{grid-template-columns:repeat(6,1fr)}
+  .dock-jars button img{width:36px;height:36px}
+  .dock-jars button{font-size:9px}
+  .dock-wa{height:50px}
+}
+
+/* 6. CIRCULAR MENU REVEAL ================================================== */
+.mnav{
+  --menu-x:calc(100% - 46px);
+  clip-path:circle(0px at var(--menu-x) 42px);
+  transition:clip-path .85s var(--out);
+}
+.mnav.open{clip-path:circle(150% at var(--menu-x) 42px)}
+
+/* 7. MICRO-ANIMATIONS ====================================================== */
+.cart-n.pop{animation:bump .45s var(--out)}
+@keyframes bump{40%{transform:scale(1.42)}}
+.fwa svg{animation:waWiggle 3.4s var(--ease-in-out) infinite}
+.chip{transition:background .35s,color .35s,box-shadow .35s,transform .3s var(--out)}
+.chip:active{transform:scale(.95)}
+.toast{animation:pop .42s var(--out)}
+@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
+
+/* lift the grid cards in, one after another */
+.grid .card{transition:opacity .7s var(--ease-in-out),transform .9s var(--out),box-shadow .5s}
+
+/* 8. REDUCED MOTION ======================================================== */
+@media (prefers-reduced-motion:reduce){
+  .ch{height:auto}
+  .ch .stick{position:relative;height:auto;min-height:100svh;padding:120px 0 90px}
+  .ch__bg{transition:none}
+  .ch__shot{transform:none}
+  .mega .ln>span,.sw{transition:none;transform:none;opacity:1}
+  .card__media{transform:none !important}
+  .dock-wa svg,.fwa svg,.ch__hint i::after{animation:none}
+}
+@media (max-width:900px){
+  .ch__inner{grid-template-columns:1fr}
+  .ch__shot{display:none}
+  .ch__bg img{filter:blur(8px) saturate(1.25) brightness(.46);transform:scale(1.1)}
+  .mega{font-size:min(13vw,8.5vh)}
+  .ch__ui{flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:96px}
+}

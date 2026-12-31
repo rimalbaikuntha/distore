@@ -16,10 +16,11 @@ then visit http://127.0.0.1:8777
 
 ```
 index.html              the whole page
-assets/css/style.css    styling and animation
+assets/css/style.css    layout, type, colour
+assets/css/motion.css   the animation layer
 assets/js/data.js       >>> products, store info, offer, FAQ, reviews  <<<
-assets/js/hero.js       builds the hero slider
-assets/js/app.js        cart, filters, scroll animation, WhatsApp order
+assets/js/motion.js     pinned hero chapters, 3D tilt, dock, magnetic buttons
+assets/js/app.js        cart, filters, scroll reveals, WhatsApp order
 assets/img/brand/       the official logo, in several forms
 assets/img/products/    product photos
 assets/img/editorial/   posters and store photos
@@ -42,6 +43,28 @@ assets/img/editorial/   posters and store photos
 Instagram only serves **640px** images to the public, so the product photos
 are lower resolution than ideal. Replacing them with the original photos from
 your phone will sharpen the whole site — see below.
+
+---
+
+## The animations
+
+The hero is a **scroll-pinned chapter sequence**: one tall section that stays
+fixed while you scroll through it, swapping headline, photo and colour palette
+at each step. Scroll depth is set by the number of entries in `SLIDES` — five
+slides means five screens of scrolling.
+
+- **Palette per chapter** — `TONES` at the top of `motion.js`. Each chapter gets
+  a background, text colour and accent, cross-fading over 0.9s.
+- **3D tilt** — product photos tilt toward the cursor, with a soft-light glow
+  that follows it.
+- **Dock** — the floating bar at the bottom appears once you are past the hero.
+  Tapping a category filters the shop; the green button opens WhatsApp.
+- **Magnetic buttons** — buttons lean toward the cursor as it approaches.
+- **Circular menu** — the mobile menu opens as a circle growing from the button.
+
+To make the hero shorter, remove entries from `SLIDES` in `data.js`.
+Everything turns itself off for visitors with "reduce motion" enabled, and the
+hero becomes a plain stacked section.
 
 ---
 

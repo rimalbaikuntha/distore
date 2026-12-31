@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 <link rel="icon" href="assets/img/brand/icon-180.png">
 <link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
 <script type="application/ld+json">
@@ -83,21 +84,8 @@
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero__slides" id="heroSlides"></div>
-  <div class="hero__body">
-    <div class="wrap"><div class="hero__txt" id="heroTxt"></div></div>
-  </div>
-  <div class="hero__ui">
-    <div>
-      <div class="hero__count"><b id="heroCur">01</b> / <span id="heroTot">05</span></div>
-      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Slides"></div>
-    </div>
-    <div class="scrollcue"><i></i> Scroll</div>
-    <div class="hero__thumbs" id="heroThumbs"></div>
-  </div>
-</section>
+<!-- HERO: scroll-pinned chapters, built by motion.js from SLIDES -->
+<section class="ch" id="home" aria-label="Featured"></section>
 
 <!-- MARQUEE -->
 <div class="marq" aria-hidden="true">
@@ -390,12 +378,11 @@
   </div>
 </footer>
 
+<!-- DOCK: category shortcuts + WhatsApp, built by motion.js -->
+<div class="dock" id="dock"></div>
+
 <!-- FLOATERS -->
 <div class="float">
-  <a class="fwa" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <span class="pulse"></span>
-    <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.1 19.8L3 29l6.4-1.8A13 13 0 1 0 16 3Zm7.1 18.3c-.3.9-1.7 1.7-2.4 1.8-.6.1-1.4.1-2.3-.1a19 19 0 0 1-7.6-6.6c-.6-.8-1.5-2.3-1.5-3.8s.8-2.3 1.1-2.6c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.6c.1.2.2.5 0 .8l-.4.6-.6.6c-.2.2-.4.4-.2.8a11.7 11.7 0 0 0 5.4 4.7c.4.2.6.2.8-.1l1.1-1.3c.3-.3.5-.2.8-.1l2.5 1.2c.4.2.6.3.7.4.1.3.1.8-.2 1.6Z"/></svg>
-  </a>
   <button class="ftop" id="toTop" aria-label="Back to top">
     <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
@@ -470,7 +457,7 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="assets/js/data.js"></script>
-<script src="assets/js/hero.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

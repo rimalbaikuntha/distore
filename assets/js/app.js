@@ -46,7 +46,6 @@
         setTimeout(function () {
           el.classList.add('done');
           document.body.classList.remove('is-locked');
-          startHero();
         }, 320);
       }
     }, REDUCED ? 30 : 150);
@@ -76,15 +75,23 @@
   /* ---------------------------------------------------------- HEADER / NAV */
   (function header() {
     var hdr = $('#hdr'), prog = $('#prog'), top = $('#toTop'), last = 0;
+    var hero = $('#home');
+    // The hero is a tall pinned section, so "past the hero" is its own height,
+    // not one viewport.
+    function heroEnd() {
+      return hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.5
+                  : window.innerHeight * 0.82;
+    }
     function onScroll() {
       var y = window.pageYOffset;
       var h = document.documentElement.scrollHeight - window.innerHeight;
+      var past = y > heroEnd();
       if (prog) prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
       if (hdr) {
-        hdr.classList.toggle('stuck', y > window.innerHeight * 0.82);
-        hdr.classList.toggle('hide', y > last && y > 600 && !document.body.classList.contains('menu-open'));
+        hdr.classList.toggle('stuck', past);
+        hdr.classList.toggle('hide', past && y > last && !document.body.classList.contains('menu-open'));
       }
-      if (top) top.classList.toggle('on', y > 900);
+      if (top) top.classList.toggle('on', past);
       last = y;
     }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -123,51 +130,6 @@
       });
     }
   }());
-
-  /* ------------------------------------------------------------------ HERO */
-  var heroTimer = null, heroIdx = 0;
-  function startHero() {
-    var slides = $$('.slide'), dots = $$('#heroDots button'), thumbs = $$('#heroThumbs button');
-    var cur = $('#heroCur'), tot = $('#heroTot');
-    if (!slides.length) return;
-    if (tot) tot.textContent = String(slides.length).padStart(2, '0');
-
-    function go(i) {
-      heroIdx = (i + slides.length) % slides.length;
-      slides.forEach(function (s, n) { s.classList.toggle('on', n === heroIdx); });
-      dots.forEach(function (d, n) {
-        d.classList.remove('on');
-        if (n === heroIdx) { void d.offsetWidth; d.classList.add('on'); }
-        d.setAttribute('aria-selected', String(n === heroIdx));
-      });
-      thumbs.forEach(function (t, n) { t.classList.toggle('on', n === heroIdx); });
-      if (cur) cur.textContent = String(heroIdx + 1).padStart(2, '0');
-      restart();
-    }
-    function restart() {
-      clearInterval(heroTimer);
-      if (!REDUCED) heroTimer = setInterval(function () { go(heroIdx + 1); }, 7000);
-    }
-    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
-    thumbs.forEach(function (t, n) { t.addEventListener('click', function () { go(n); }); });
-    document.addEventListener('keydown', function (e) {
-      if (!$('#home')) return;
-      if (e.key === 'ArrowRight') go(heroIdx + 1);
-      if (e.key === 'ArrowLeft') go(heroIdx - 1);
-    });
-    // swipe
-    var sx = null, hero = $('#home');
-    if (hero) {
-      hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-      hero.addEventListener('touchend', function (e) {
-        if (sx === null) return;
-        var d = e.changedTouches[0].clientX - sx;
-        if (Math.abs(d) > 55) go(heroIdx + (d < 0 ? 1 : -1));
-        sx = null;
-      });
-    }
-    go(0);
-  }
 
   /* --------------------------------------------------------------- REVEALS */
   (function reveals() {
@@ -483,17 +445,20 @@
   function openCart() {
     if (!cartEl) return;
     cartEl.classList.add('on'); scrim.classList.add('on');
-    document.body.classList.add('is-locked');
+    document.body.classList.add('is-locked', 'cart-open');
     cartEl.setAttribute('aria-hidden', 'false');
   }
   function closeCart() {
     if (!cartEl) return;
     cartEl.classList.remove('on'); scrim.classList.remove('on');
+    document.body.classList.remove('cart-open');
     if (!modal || !modal.classList.contains('on')) document.body.classList.remove('is-locked');
     cartEl.setAttribute('aria-hidden', 'true');
   }
-  $$('.js-cart-open').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); openCart(); });
+  // Delegated: .js-cart-open elements inside the hero are re-created on every
+  // chapter change, so a direct listener would be lost.
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.js-cart-open')) { e.preventDefault(); openCart(); }
   });
   $$('.js-cart-close').forEach(function (b) { b.addEventListener('click', closeCart); });
   if (scrim) scrim.addEventListener('click', closeCart);
@@ -743,4 +708,8 @@
   $$('[data-store="whatsapp"]').forEach(function (e) { e.textContent = STORE.whatsappDisplay; });
   $$('[data-store="address"]').forEach(function (e) { e.textContent = STORE.address; });
   $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+  // give the shop buttons the magnetic treatment too
+  $$('#grid .btn, .offerline .link-u, .band .btn').forEach(function (b) { b.classList.add('mag'); });
+  if (window.DIMotion) window.DIMotion.magnets(document);
 }());
