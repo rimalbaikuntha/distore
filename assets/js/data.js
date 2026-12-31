@@ -1,19 +1,21 @@
 /* ==========================================================================
-   DI STORE — site data  (ladies bags only)
-   Edit this file to change products, prices, store info and testimonials.
-   Nothing else needs touching for day-to-day updates.
+   DI BAG HOUSE — site data
+   Products and photos taken from the store's own Instagram/Facebook pages.
+   Edit this file to change products, prices, store info, reviews and FAQ.
    ========================================================================== */
 
 const STORE = {
-  name: 'DI Store',
-  tagline: 'Ladies premium bag store in Chitwan',
+  name: 'DI Bag House',
+  legalName: 'DI Bag & Baggage House',
+  tagline: 'Ladies Premium Bag Store in Chitwan',
   // --- WhatsApp orders land here. Country code + number, digits only. ---
   whatsapp: '9779849009680',
   whatsappDisplay: '+977 9849009680',
-  phone: '+977 9849009680',
-  address: 'Bharatpur, Chitwan, Nepal',
-  addressShort: 'Bharatpur, Chitwan',
-  mapQuery: 'Bharatpur, Chitwan, Nepal',
+  phone: '9849009680',
+  address: 'Synergy Road, Bharatpur-10, Chitwan',
+  addressShort: 'Synergy Chowk, Bharatpur-10',
+  mapQuery: 'Synergy Chowk, Bharatpur, Chitwan, Nepal',
+  delivery: 'All Nepal Delivery',
   hours: [
     { d: 'Sunday \u2013 Friday', t: '10:00 AM \u2013 8:00 PM' },
     { d: 'Saturday', t: '11:00 AM \u2013 6:00 PM' }
@@ -24,203 +26,238 @@ const STORE = {
     { name: 'TikTok',    url: 'https://www.tiktok.com/@di.bag.house' },
     { name: 'Threads',   url: 'https://www.threads.com/@di.bag.house' }
   ],
-  currency: '\u0930\u0942' // रू
+  currency: '\u0930\u0942', // रू
+  // Announcement bar. Set show:false when the offer ends.
+  offer: {
+    show: true,
+    text: 'Christmas &amp; New Year Offer \u2014 <b>Flat 15% OFF</b> \u00b7 Grab it before the offer ends',
+    cta: 'Shop now'
+  }
 };
 
 /* Hero slides -------------------------------------------------------------- */
 const SLIDES = [
   {
-    kicker: 'Ladies Premium Bags \u00b7 Chitwan',
-    title: 'CARRIED WITH INTENTION',
-    text: 'Handbags, totes, slings and clutches \u2014 chosen piece by piece for women who actually use their bags.',
-    img: 'assets/img/editorial/ed-corridor.jpg',
+    kicker: 'Ladies Premium Bags \u00b7 Bharatpur-10',
+    title: 'YOUR STYLE, OUR PRIORITY',
+    text: 'Handbags, carry bags, wallets and suitcases \u2014 picked for women who actually use their bags. Synergy Road, Chitwan.',
+    img: 'assets/img/products/bag-structured-black.jpg',
     cta: { label: 'Shop all bags', href: '#shop' }
   },
   {
-    kicker: 'Signature Piece',
-    title: 'THE CRIMSON AARA',
-    text: 'A sculpted top-handle in full-grain leather. The one bag that lifts an everyday outfit.',
-    img: 'assets/img/products/bag-01-crimson.jpg',
-    cta: { label: 'View the Aara', href: '#shop' }
+    kicker: 'Christmas & New Year Offer',
+    title: 'FLAT 15% OFF',
+    text: 'Our festive offer is running now across handbags, wallets and suitcases. Grab it before it ends.',
+    img: 'assets/img/editorial/poster-offer.jpg',
+    cta: { label: 'See the offer', href: '#shop' }
   },
   {
-    kicker: 'Quality First',
-    title: 'LEATHER THAT LASTS',
-    text: 'Every bag is checked by hand before it reaches the shelf \u2014 stitching, lining, hardware, zips.',
-    img: 'assets/img/editorial/craft-leather.jpg',
-    cta: { label: 'How we choose', href: '#craft' }
+    kicker: 'Evening & Occasion',
+    title: 'DRESSED FOR THE NIGHT',
+    text: 'Clutches and small evening bags that finish an outfit instead of competing with it.',
+    img: 'assets/img/products/bag-pearl-clutch.jpg',
+    cta: { label: 'Shop evening bags', href: '#shop' }
   },
   {
     kicker: 'Everyday Carry',
-    title: 'FROM DESK TO DUSK',
-    text: 'Totes that hold a laptop, a tiffin and a late-evening plan without ever looking like they do.',
-    img: 'assets/img/editorial/ed-street.jpg',
-    cta: { label: 'Shop totes', href: '#shop' }
+    title: 'BUILT FOR THE DAY',
+    text: 'Roomy carry bags and totes that take a laptop, a tiffin and a change of plan.',
+    img: 'assets/img/products/bag-monogram-tote.jpg',
+    cta: { label: 'Shop carry bags', href: '#shop' }
   },
   {
     kicker: 'Visit The Store',
-    title: 'FIND US IN CHITWAN',
-    text: 'Come try every bag in daylight, with your own things inside it, before you decide.',
-    img: 'assets/img/products/bag-09-teal.jpg',
+    title: 'FIND US AT SYNERGY CHOWK',
+    text: 'Bharatpur-10, Chitwan \u2014 near Birendra Campus Chowk. Come try every bag in daylight.',
+    img: 'assets/img/editorial/store-location.jpg',
     cta: { label: 'Store & directions', href: '#visit' }
   }
 ];
 
-/* Products ----------------------------------------------------------------- */
+/* Products ------------------------------------------------------------------
+   price: put a number (e.g. 4500) to show a price.
+          leave it as null to show "Price on WhatsApp" instead.
+   --------------------------------------------------------------------------- */
 const PRODUCTS = [
   {
-    id: 'aara-crimson', name: 'Aara Top-Handle Handbag', cat: 'Handbags',
-    price: 6450, was: 7900, badge: 'Bestseller',
-    img: 'assets/img/products/bag-01-crimson.jpg',
-    alt: 'Crimson structured top-handle ladies handbag',
-    color: 'Crimson', material: 'Full-grain leather',
-    size: '27 \u00d7 20 \u00d7 11 cm', strap: 'Top handle + detachable sling',
-    blurb: 'A sculpted day bag with a gold-tone push lock. Holds a 10-inch tablet, long wallet and a full make-up pouch.',
-    features: ['Gold-tone push lock', 'Soft suede-feel lining', 'Detachable shoulder strap', 'Protective base studs'],
-    stock: 4
+    id: 'quilted-black', name: 'Quilted Chain Shoulder Bag', cat: 'Handbags',
+    price: null, was: null, badge: 'Bestseller',
+    img: 'assets/img/products/bag-quilted-black.jpg',
+    alt: 'Black quilted ladies shoulder bag with gold chain strap',
+    color: 'Black', material: 'Quilted soft-touch leather',
+    size: 'Medium \u00b7 fits phone, wallet, keys', strap: 'Gold chain shoulder strap',
+    blurb: 'A textured black evening-into-office bag with a gold chain. The one that works with everything.',
+    features: ['Gold-tone chain strap', 'Embossed quilted panel', 'Front clasp closure', 'Lined interior'],
+    stock: null
   },
   {
-    id: 'terai-woven', name: 'Terai Woven Handbag', cat: 'Handbags',
-    price: 5200, was: null, badge: 'Handmade',
-    img: 'assets/img/products/bag-02-woven.jpg',
-    alt: 'Marigold hand-woven ladies handbag with top handle',
-    color: 'Marigold', material: 'Hand-woven leather strips',
-    size: '25 \u00d7 19 \u00d7 10 cm', strap: 'Top handle + long sling',
-    blurb: 'Woven panel by panel, so no two pieces carry exactly the same pattern.',
-    features: ['Hand-woven panels', 'Brass-tone hardware', 'Cotton canvas lining', 'Magnetic flap closure'],
-    stock: 2
+    id: 'chain-black', name: 'Classic Chain Handbag', cat: 'Handbags',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/bag-chain-black.jpg',
+    alt: 'Black structured ladies handbag with chain strap',
+    color: 'Black', material: 'Smooth leather finish',
+    size: 'Medium', strap: 'Chain + short handle',
+    blurb: 'A clean structured shape that holds its form. Carry it by the handle or drop the chain over a shoulder.',
+    features: ['Holds its structure', 'Two carry options', 'Interior pocket', 'Everyday size'],
+    stock: null
   },
   {
-    id: 'meera-blush', name: 'Meera Chain Sling', cat: 'Sling & Crossbody',
-    price: 4850, was: 5600, badge: null,
-    img: 'assets/img/products/bag-03-blush.jpg',
-    alt: 'Blush pink chevron sling bag with gold chain strap',
-    color: 'Blush', material: 'Smooth vegan leather',
-    size: '22 \u00d7 14 \u00d7 7 cm', strap: 'Gold chain, 120 cm drop',
-    blurb: 'Light enough to forget you are wearing it. Chevron front panel, three card slots inside.',
-    features: ['Removable chain strap', 'Three interior card slots', 'Wipe-clean finish', 'Fits a 6.7" phone'],
-    stock: 7
+    id: 'structured-black', name: 'Structured Office Handbag', cat: 'Handbags',
+    price: null, was: null, badge: 'Bestseller',
+    img: 'assets/img/products/bag-structured-black.jpg',
+    alt: 'Woman carrying a black structured office handbag in store',
+    color: 'Black', material: 'Premium leather finish',
+    size: 'Large \u00b7 fits files and a tablet', strap: 'Top handles + sling',
+    blurb: 'Our most asked-for office bag. Roomy enough for files without looking like a work bag.',
+    features: ['Fits A4 files', 'Top handles + long sling', 'Multiple inner pockets', 'Flat base, stands upright'],
+    stock: null
   },
   {
-    id: 'stone-stud', name: 'Stone Studded Sling', cat: 'Sling & Crossbody',
-    price: 5900, was: null, badge: 'New',
-    img: 'assets/img/products/bag-04-stone.jpg',
-    alt: 'Grey studded ladies sling bag with chain strap',
-    color: 'Stone grey', material: 'Pebbled leather',
-    size: '24 \u00d7 16 \u00d7 8 cm', strap: 'Chain + leather shoulder',
-    blurb: 'Pyramid studs on a clean grey body \u2014 the piece that sharpens an otherwise plain kurta or dress.',
-    features: ['Hand-set pyramid studs', 'Structured body holds shape', 'Interior zip pocket', 'Dust bag included'],
-    stock: 5
+    id: 'pleated-maroon', name: 'Pleated Shoulder Bag', cat: 'Handbags',
+    price: null, was: null, badge: 'New',
+    img: 'assets/img/products/bag-pleated-maroon.jpg',
+    alt: 'Maroon pleated ladies shoulder bag',
+    color: 'Maroon', material: 'Pleated leather finish',
+    size: 'Small \u2013 medium', strap: 'Adjustable shoulder strap',
+    blurb: 'Soft vertical pleating in a deep maroon \u2014 a colour that lifts black and cream outfits both.',
+    features: ['Vertical pleated body', 'Adjustable strap', 'Magnetic flap', 'Light to carry'],
+    stock: null
   },
   {
-    id: 'office-satchel', name: 'Office Satchel', cat: 'Handbags',
-    price: 7250, was: 8400, badge: null,
-    img: 'assets/img/products/bag-05-satchel.jpg',
-    alt: 'Ash grey ladies office satchel with buckle straps',
-    color: 'Ash grey', material: 'Textured leather',
-    size: '30 \u00d7 22 \u00d7 12 cm', strap: 'Top handle + adjustable sling',
-    blurb: 'Twin buckles and a flat base that stands on its own. For women who carry files, not just a phone.',
-    features: ['Fits A4 files', 'Padded 13" laptop sleeve', 'Twin buckle straps', 'Reinforced corner stitching'],
-    stock: 3
+    id: 'ivory-tophandle', name: 'Ivory Top-Handle Bag', cat: 'Handbags',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/bag-ivory-tophandle.jpg',
+    alt: 'Ivory cream top-handle ladies handbag in the store',
+    color: 'Ivory / cream', material: 'Textured leather finish',
+    size: 'Medium', strap: 'Top handle + detachable sling',
+    blurb: 'A neutral cream shape for daytime and functions. Pairs with sari, kurta and western both.',
+    features: ['Detachable sling', 'Structured top handle', 'Gold-tone fittings', 'Protective base'],
+    stock: null
   },
   {
-    id: 'rapti-backpack', name: 'Rapti Ladies Backpack', cat: 'Backpacks',
-    price: 8900, was: null, badge: 'Limited',
-    img: 'assets/img/products/bag-06-backpack-tan.jpg',
-    alt: 'Tan brown leather ladies backpack',
-    color: 'Rapti tan', material: 'Vegetable-tanned leather',
-    size: '38 \u00d7 28 \u00d7 14 cm', strap: 'Padded adjustable shoulders',
-    blurb: 'Tanned without harsh chemicals, so the colour deepens with every season you carry it.',
-    features: ['Vegetable-tanned hide', 'Fits a 15" laptop', 'Hidden anti-theft back pocket', 'Develops a natural patina'],
-    stock: 2
+    id: 'pink-tophandle', name: 'Rose Top-Handle Handbag', cat: 'Handbags',
+    price: null, was: null, badge: 'Offer',
+    img: 'assets/img/products/bag-pink-tophandle.jpg',
+    alt: 'Rose pink top-handle ladies handbag with gold hardware',
+    color: 'Rose pink', material: 'Premium leather finish',
+    size: 'Medium', strap: 'Twin top handles + sling',
+    blurb: 'The rose handbag from our festive window. Gold hardware, structured sides, roomy middle.',
+    features: ['Gold-tone hardware', 'Twin top handles', 'Detachable long sling', 'Zip-top closure'],
+    stock: null
   },
   {
-    id: 'noir-quilted', name: 'Noir Quilted Evening Bag', cat: 'Clutch & Evening',
-    price: 6100, was: null, badge: 'Bestseller',
-    img: 'assets/img/products/bag-08-quilted.jpg',
-    alt: 'Black quilted evening bag with gold chain and accessories',
-    color: 'Noir', material: 'Quilted soft-touch leather',
-    size: '23 \u00d7 15 \u00d7 7 cm', strap: 'Chain-and-leather, adjustable',
-    blurb: 'The black bag that works at a wedding and a work call. Diamond quilting, gold chain.',
-    features: ['Diamond quilted body', 'Adjustable chain strap', 'Back slip pocket', 'Gold-tone turn lock'],
-    stock: 6
+    id: 'pearl-clutch', name: 'Pearl Evening Clutch', cat: 'Clutch & Evening',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/bag-pearl-clutch.jpg',
+    alt: 'Woman in a black gown holding a pearl beaded evening clutch',
+    color: 'Pearl white', material: 'Beaded finish',
+    size: 'Small \u00b7 phone and essentials', strap: 'Hand-held, short chain',
+    blurb: 'Beaded clutch for weddings and receptions. Small, light, and finished properly at the seams.',
+    features: ['Beaded exterior', 'Short chain included', 'Clasp closure', 'Soft lining'],
+    stock: null
   },
   {
-    id: 'emerald-shoulder', name: 'Emerald Shoulder Bag', cat: 'Clutch & Evening',
-    price: 7600, was: null, badge: 'New',
-    img: 'assets/img/products/bag-09-teal.jpg',
-    alt: 'Emerald green leather shoulder bag with gold clasp',
-    color: 'Emerald', material: 'Polished leather',
-    size: '26 \u00d7 18 \u00d7 9 cm', strap: 'Short shoulder + long sling',
-    blurb: 'Deep green with a sculpted gold clasp \u2014 a colour that starts to read as a neutral once you own it.',
-    features: ['Sculpted gold clasp', 'Two strap drop lengths', 'Soft-touch lining', 'Holds phone, wallet and keys'],
-    stock: 4
+    id: 'monogram-tote', name: 'Monogram Carry Tote', cat: 'Carry Bags',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/bag-monogram-tote.jpg',
+    alt: 'Woman carrying a patterned monogram tote carry bag',
+    color: 'Tan / brown', material: 'Coated canvas with leather trim',
+    size: 'Large \u00b7 everyday carry', strap: 'Shoulder handles',
+    blurb: 'A roomy patterned carry bag for college, office and travel days. Wipes clean easily.',
+    features: ['Large main compartment', 'Wipe-clean exterior', 'Leather-trim handles', 'Inner zip pocket'],
+    stock: null
   },
   {
-    id: 'chitwan-tote', name: 'Chitwan Everyday Tote', cat: 'Totes',
-    price: 5750, was: 6500, badge: 'Bestseller',
-    img: 'assets/img/products/bag-10-tote-teal.jpg',
-    alt: 'Teal and tan ladies everyday tote carried on the arm',
-    color: 'Teal / tan', material: 'Two-tone leather',
-    size: '34 \u00d7 27 \u00d7 13 cm', strap: 'Double rolled handles',
-    blurb: 'Our house tote. Laptop, tiffin, umbrella \u2014 and still room for whatever the day adds.',
-    features: ['Fits a 14" laptop', 'Inner magnetic clasp', 'Two slip + one zip pocket', 'Rolled comfort handles'],
-    stock: 9
+    id: 'monogram-crossbody', name: 'Patterned Crossbody Bag', cat: 'Sling & Crossbody',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/bag-monogram-crossbody.jpg',
+    alt: 'Patterned brown crossbody camera bag with adjustable strap',
+    color: 'Brown', material: 'Coated canvas with leather trim',
+    size: 'Small \u00b7 hands-free', strap: 'Long adjustable crossbody strap',
+    blurb: 'Compact hands-free sling for market days and travel. Zip top, adjustable strap.',
+    features: ['Adjustable crossbody strap', 'Zip-top closure', 'Front slip pocket', 'Lightweight'],
+    stock: null
   },
   {
-    id: 'bloom-tote', name: 'Bloom Print Tote', cat: 'Totes',
-    price: 4990, was: null, badge: null,
-    img: 'assets/img/products/bag-11-floral.jpg',
-    alt: 'Floral printed structured ladies tote bag',
-    color: 'Bloom print', material: 'Coated canvas + leather trim',
-    size: '32 \u00d7 25 \u00d7 14 cm', strap: 'Top handles + sling',
-    blurb: 'A printed canvas body with leather corners \u2014 light for the heat, easy to wipe down after the dust.',
-    features: ['Wipe-clean coated canvas', 'Leather corner trims', 'Detachable sling', 'Interior key leash'],
-    stock: 8
+    id: 'wallet-checkered', name: 'Checkered Ladies Wallet', cat: 'Wallets',
+    price: null, was: null, badge: 'Restocked',
+    img: 'assets/img/products/wallet-checkered.jpg',
+    alt: 'Brown checkered ladies long wallet',
+    color: 'Brown check', material: 'Coated canvas',
+    size: 'Long wallet', strap: '\u2014',
+    blurb: 'Long wallet with card slots and a note section. Just restocked after selling out.',
+    features: ['Multiple card slots', 'Note compartment', 'Snap closure', 'Slim profile'],
+    stock: null
+  },
+  {
+    id: 'wallet-pink', name: 'Rose Envelope Wallet', cat: 'Wallets',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/wallet-pink-envelope.jpg',
+    alt: 'Rose pink envelope style ladies wallet with gold stud',
+    color: 'Rose pink', material: 'Leather finish',
+    size: 'Long wallet / clutch', strap: '\u2014',
+    blurb: 'Envelope wallet with a gold stud \u2014 slim enough to double as a small evening clutch.',
+    features: ['Gold stud closure', 'Doubles as a clutch', 'Card and note slots', 'Matches the rose handbag'],
+    stock: null
+  },
+  {
+    id: 'suitcase-blue', name: 'Cabin Trolley Suitcase', cat: 'Suitcases',
+    price: null, was: null, badge: null,
+    img: 'assets/img/products/suitcase-blue-cabin.jpg',
+    alt: 'Navy blue hardshell cabin trolley suitcase with spinner wheels',
+    color: 'Navy blue', material: 'Hardshell ABS',
+    size: 'Cabin size', strap: 'Telescopic handle, spinner wheels',
+    blurb: 'Hardshell cabin trolley with four spinner wheels and a built-in lock. Ribbed shell hides scuffs.',
+    features: ['Four spinner wheels', 'Telescopic handle', 'Built-in lock', 'Cabin-friendly size'],
+    stock: null
   }
 ];
 
 /* Lookbook gallery --------------------------------------------------------- */
 const LOOKBOOK = [
-  { img: 'assets/img/editorial/ed-street.jpg',        cap: 'On the road to Sauraha' },
-  { img: 'assets/img/editorial/ed-milan.jpg',         cap: 'The sling, styled up' },
-  { img: 'assets/img/products/bag-02-woven.jpg',      cap: 'Hand-woven, up close' },
-  { img: 'assets/img/editorial/ed-beach.jpg',         cap: 'Summer, lightly packed' },
-  { img: 'assets/img/editorial/ed-yellow.jpg',        cap: 'Colour as a neutral' },
-  { img: 'assets/img/products/bag-10-tote-teal.jpg',  cap: 'The everyday tote' },
-  { img: 'assets/img/editorial/ed-field.jpg',         cap: 'Festival season' },
-  { img: 'assets/img/editorial/ed-shopping.jpg',      cap: 'Dashain haul day' },
-  { img: 'assets/img/editorial/craft-leather.jpg',    cap: 'Checked by hand' }
+  { img: 'assets/img/products/bag-structured-black.jpg',     cap: 'In store, Bharatpur-10' },
+  { img: 'assets/img/products/bag-pearl-clutch.jpg',         cap: 'Evening, done simply' },
+  { img: 'assets/img/products/bag-monogram-tote.jpg',        cap: 'The everyday carry' },
+  { img: 'assets/img/products/bag-quilted-black.jpg',        cap: 'Quilted and gold' },
+  { img: 'assets/img/editorial/poster-range.jpg',            cap: 'Bags, wallets, suitcases' },
+  { img: 'assets/img/products/bag-ivory-tophandle.jpg',      cap: 'Inside the shop' },
+  { img: 'assets/img/products/bag-pleated-maroon.jpg',       cap: 'Pleated maroon' },
+  { img: 'assets/img/editorial/store-location.jpg',          cap: 'Near Birendra Campus Chowk' },
+  { img: 'assets/img/products/bag-chain-black.jpg',          cap: 'On the shelf' }
 ];
 
-/* Testimonials ------------------------------------------------------------- */
+/* Testimonials --------------------------------------------------------------
+   PLACEHOLDER — replace with real customer reviews before going live.
+   --------------------------------------------------------------------------- */
 const REVIEWS = [
-  { name: 'Sushmita Gurung', from: 'Bharatpur, Chitwan', stars: 5,
-    text: 'I ordered the Chitwan Tote on WhatsApp at night and it arrived the next afternoon. The leather is far better than I expected for the price.' },
-  { name: 'Anjali Thapa', from: 'Narayangarh', stars: 5,
-    text: 'Went to the store just to look. Came out with the Aara. They let me try every bag with my own things inside \u2014 nobody rushed me.' },
-  { name: 'Prakriti Adhikari', from: 'Kathmandu', stars: 5,
-    text: 'Had a bag couriered to Kathmandu as a gift. Packed properly, real leather, and they followed up after delivery to check it arrived safely.' },
-  { name: 'Rita Shrestha', from: 'Hetauda', stars: 4,
-    text: 'Two years on my Noir evening bag and the chain has not tarnished once. They re-stitched the strap for me free of charge.' }
+  { name: 'Sushmita G.', from: 'Bharatpur, Chitwan', stars: 5,
+    text: 'Messaged on WhatsApp in the evening and picked the bag up next day from Synergy Road. Simple and no pressure.' },
+  { name: 'Anjali T.', from: 'Narayangarh', stars: 5,
+    text: 'They let me try every bag with my own things inside before deciding. That is why I keep going back.' },
+  { name: 'Prakriti A.', from: 'Kathmandu', stars: 5,
+    text: 'Ordered a wallet and had it couriered to Kathmandu. Packed well and they followed up after delivery.' },
+  { name: 'Rita S.', from: 'Hetauda', stars: 4,
+    text: 'Good range of ladies bags for the price, and the staff actually know what is in stock.' }
 ];
 
 /* FAQ ---------------------------------------------------------------------- */
 const FAQS = [
   { q: 'How do I place an order?',
-    a: 'Add the bags you want to your cart, open the cart, fill in your name and address, then press <strong>Send order on WhatsApp</strong>. Your full order is written into a WhatsApp message for you \u2014 just hit send. We confirm stock and delivery during working hours.' },
+    a: 'Add the bags you want to your cart, open the cart, fill in your name and address, then press <strong>Send order on WhatsApp</strong>. Your full order is written into a WhatsApp message for you \u2014 just hit send. We reply with the price, stock and delivery details.' },
+  { q: 'Why are prices not shown on the website?',
+    a: 'Stock and prices change often, and festive offers change them again. Rather than show a number that may be out of date by the time you read it, we confirm the exact price on WhatsApp the moment you ask.' },
   { q: 'Do you deliver outside Chitwan?',
-    a: 'Yes. Inside Bharatpur and Narayangarh we deliver within 24 hours. The rest of Nepal goes by courier and usually takes 2\u20134 working days. Delivery charges are confirmed on WhatsApp before you pay anything.' },
+    a: 'Yes \u2014 we do <strong>All Nepal Delivery</strong>. Message us on WhatsApp with your location and we will confirm the delivery time and charge before you pay anything.' },
   { q: 'How do I pay?',
-    a: 'Cash on delivery inside Chitwan. For courier orders we accept eSewa, Khalti, Fonepay or bank transfer. We never ask for card or OTP details over chat.' },
-  { q: 'Is the leather genuine?',
-    a: 'Where a bag says full-grain or vegetable-tanned leather, it is genuine leather. Where it says vegan leather or coated canvas, it is not \u2014 every product card states the real material instead of calling everything "leather".' },
-  { q: 'Can I exchange or return a bag?',
-    a: 'Unused bags in original packaging can be exchanged within 7 days with the receipt. We do not refund cash, but you can swap for any bag of equal value or pay the difference.' },
-  { q: 'Do you repair bags you have sold?',
-    a: 'Yes. Stitching, strap and hardware repairs on any bag bought from us are free for the first year and charged at cost after that. Just bring it to the store.' },
+    a: 'Payment options are confirmed on WhatsApp when you order. We will never ask you for card numbers, PINs or OTP codes over chat \u2014 if anyone does, it is not us.' },
+  { q: 'What do you sell?',
+    a: 'Ladies premium bags, carry bags, wallets and suitcases \u2014 handbags, shoulder bags, slings, clutches, office bags, travel trolleys and matching wallets.' },
+  { q: 'Can I exchange a bag?',
+    a: 'Bring it to the shop at Synergy Road, Bharatpur-10 with your receipt, or message us on WhatsApp first and we will tell you what we can do.' },
   { q: 'Can I reserve a bag before coming to the store?',
-    a: 'Message us on WhatsApp with the bag name. We hold any piece for 48 hours, no deposit needed.' },
-  { q: 'Do you do bulk or corporate gifting?',
-    a: 'We do \u2014 totes, clutches and office bags in quantity, with optional gift wrapping. Message us with the quantity and your timeline for a quote.' }
+    a: 'Yes \u2014 message us on WhatsApp with the bag name from this page and we will put it aside for you.' },
+  { q: 'Where exactly is the shop?',
+    a: 'Synergy Road, Bharatpur-10, Chitwan \u2014 at Synergy Chowk, near Birendra Campus Chowk. There is a map in the Visit section above.' },
+  { q: 'Is the festive offer still running?',
+    a: 'The Christmas and New Year offer is <strong>Flat 15% OFF</strong>. Offers do end \u2014 message us on WhatsApp to check it is still on before you come.' }
 ];

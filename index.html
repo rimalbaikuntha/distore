@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DI Bag House — Ladies Premium Bag Store in Chitwan</title>
+<meta name="description" content="DI Bag House, Synergy Road, Bharatpur-10, Chitwan. Ladies premium bags, carry bags, wallets and suitcases. Order on WhatsApp — All Nepal delivery.">
+<meta name="theme-color" content="#029344">
+<meta property="og:title" content="DI Bag House — Ladies Premium Bag Store in Chitwan">
+<meta property="og:description" content="Ladies premium bags, carry bags, wallets and suitcases. Synergy Road, Bharatpur-10, Chitwan. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/brand/logo-full.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/brand/icon-180.png">
+<link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"DI Bag House","alternateName":"DI Bag & Baggage House","description":"Ladies premium bag store in Chitwan, Nepal. Bags, carry bags, wallets and suitcases.","telephone":"+9779849009680","image":"assets/img/brand/logo-full.png","address":{"@type":"PostalAddress","streetAddress":"Synergy Road, Bharatpur-10","addressLocality":"Bharatpur","addressRegion":"Chitwan","addressCountry":"NP"},"sameAs":["https://www.instagram.com/di.bag.house/","https://www.facebook.com/dibagandbaggage/","https://www.tiktok.com/@di.bag.house","https://www.threads.com/@di.bag.house"],"openingHours":"Su-Fr 10:00-20:00"}
+</script>
+</head>
+<body class="is-locked">
+
+<a class="skip" href="#shop">Skip to the bags</a>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld">
+    <img class="ld__logo" src="assets/img/brand/logo-full-alpha.png" alt="DI Bag &amp; Baggage House">
+    <div class="ld__bar"><i></i></div>
+    <div class="ld__pct">0%</div>
+  </div>
+</div>
+
+<div id="cursor"></div><div id="cursorDot"></div>
+<div class="prog" id="prog"></div>
+
+<!-- OFFER BAR (filled by app.js from STORE.offer) -->
+<div class="annc" id="annc" hidden></div>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#home" aria-label="DI Bag House home">
+      <img src="assets/img/brand/logo-mark-alpha.png" alt="">
+      <span class="brand__t"><b>BAG HOUSE</b><em>Bharatpur-10, Chitwan</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#craft">Why Us</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr__act">
+      <a class="icbtn" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      </a>
+      <button class="icbtn js-cart-open" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        <span class="cart-n" id="cartN">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#collections">Collections</a>
+  <a href="#shop">Shop</a>
+  <a href="#craft">Why Us</a>
+  <a href="#lookbook">Lookbook</a>
+  <a href="#visit">Visit</a>
+  <a href="#faq">FAQ</a>
+  <div class="mnav__foot">
+    <span data-store="whatsapp"></span>
+    <span data-store="address"></span>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero__slides" id="heroSlides"></div>
+  <div class="hero__body">
+    <div class="wrap"><div class="hero__txt" id="heroTxt"></div></div>
+  </div>
+  <div class="hero__ui">
+    <div>
+      <div class="hero__count"><b id="heroCur">01</b> / <span id="heroTot">05</span></div>
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Slides"></div>
+    </div>
+    <div class="scrollcue"><i></i> Scroll</div>
+    <div class="hero__thumbs" id="heroThumbs"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true">
+  <div class="marq__t">
+    <span>Ladies Premium Bags</span><span>Carry Bags</span><span>Wallets</span><span>Suitcases</span><span>All Nepal Delivery</span><span>Synergy Road, Bharatpur-10</span>
+    <span>Ladies Premium Bags</span><span>Carry Bags</span><span>Wallets</span><span>Suitcases</span><span>All Nepal Delivery</span><span>Synergy Road, Bharatpur-10</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="split2">
+      <div>
+        <p class="kicker" data-rv="up">Who we are</p>
+        <h2 class="h-lg split">A ladies bag store, and nothing else.</h2>
+        <p class="lede" data-rv="up" data-delay=".1" style="margin-top:22px">
+          DI Bag House sits on Synergy Road in Bharatpur-10, Chitwan. We stock four things and we
+          stock them properly: ladies premium bags, carry bags, wallets and suitcases.
+        </p>
+        <p data-rv="up" data-delay=".16" style="color:var(--muted);max-width:60ch">
+          Because we do not try to sell everything, we can actually tell you what is on the shelf,
+          what has just come in, and what is about to run out. Ask on WhatsApp and a person who has
+          handled the bag will answer you.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px" data-rv="up" data-delay=".22">
+          <a class="btn" href="#shop"><span>Shop all bags</span></a>
+          <a class="btn btn--ghost" href="#visit"><span>Visit the store</span></a>
+        </div>
+      </div>
+      <div class="split2__media media-stack" data-rv="right">
+        <div class="media media--tall par" data-speed="0.07">
+          <img src="assets/img/products/bag-structured-black.jpg" alt="A customer trying a structured black handbag in the DI Bag House store">
+          <span class="media__tag">Inside the store</span>
+        </div>
+        <div class="media-stack__b par" data-speed="-0.05">
+          <img src="assets/img/products/bag-pleated-maroon.jpg" alt="Maroon pleated ladies shoulder bag">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec--dark" style="padding:0">
+  <div class="stats">
+    <div class="stat"><b data-count="6527" data-suffix="+">0</b><span>Followers on Instagram</span></div>
+    <div class="stat"><b data-count="4">0</b><span>Categories in store</span></div>
+    <div class="stat"><b data-count="15" data-suffix="%">0</b><span>Off this festive season</span></div>
+    <div class="stat"><b class="txt">All Nepal</b><span>Delivery available</span></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS RAIL -->
+<section class="sec sec--alt" id="collections">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker" data-rv="up">Browse by shape</p>
+        <h2 class="h-lg split">Find the bag that fits your day.</h2>
+      </div>
+      <p class="rail-hint" data-rv="up">Drag or swipe &rarr;</p>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <a class="rail__card" href="#shop" data-rv="zoom"><img src="assets/img/products/bag-quilted-black.jpg" alt="Ladies handbags"><div class="rail__c"><span>Everyday &amp; office</span><h3>Handbags</h3></div></a>
+    <a class="rail__card" href="#shop" data-rv="zoom" data-delay=".06"><img src="assets/img/products/bag-monogram-tote.jpg" alt="Carry bags and totes"><div class="rail__c"><span>Roomy</span><h3>Carry Bags</h3></div></a>
+    <a class="rail__card" href="#shop" data-rv="zoom" data-delay=".12"><img src="assets/img/products/bag-pearl-clutch.jpg" alt="Clutches and evening bags"><div class="rail__c"><span>After dark</span><h3>Clutch &amp; Evening</h3></div></a>
+    <a class="rail__card" href="#shop" data-rv="zoom" data-delay=".18"><img src="assets/img/products/bag-monogram-crossbody.jpg" alt="Sling and crossbody bags"><div class="rail__c"><span>Hands free</span><h3>Sling &amp; Crossbody</h3></div></a>
+    <a class="rail__card" href="#shop" data-rv="zoom" data-delay=".24"><img src="assets/img/products/wallet-checkered.jpg" alt="Ladies wallets"><div class="rail__c"><span>Matching</span><h3>Wallets</h3></div></a>
+    <a class="rail__card" href="#shop" data-rv="zoom" data-delay=".3"><img src="assets/img/products/suitcase-blue-cabin.jpg" alt="Trolley suitcases"><div class="rail__c"><span>Travel</span><h3>Suitcases</h3></div></a>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker" data-rv="up">The collection</p>
+        <h2 class="h-lg split">What is on our shelves.</h2>
+        <p class="lede" data-rv="up" data-delay=".1" style="margin-top:18px">
+          Tap <strong>Details</strong> for colour, material and size. Add what you like to the cart and
+          send it to us on WhatsApp &mdash; we reply with the price and confirm stock.
+        </p>
+      </div>
+      <a class="link-u" data-wa-link href="#" target="_blank" rel="noopener">Ask about stock <i>&#8599;</i></a>
+    </div>
+    <p class="offerline" data-rv="up">
+      <span>&#127881; <b>Christmas &amp; New Year Offer &mdash; Flat 15% OFF.</b> Grab it before the offer ends.</span>
+      <a class="link-u" data-wa-link href="#" target="_blank" rel="noopener">Check it is still on <i>&#8599;</i></a>
+    </p>
+    <div class="filters" id="filters" data-rv="up"></div>
+    <div class="grid" id="grid"></div>
+    <p class="shop-empty" id="shopEmpty" hidden>No bags in this category yet — try another.</p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec sec--dark" id="craft">
+  <div class="wrap">
+    <div class="split2 split2--rev" style="margin-bottom:clamp(50px,7vw,96px)">
+      <div class="split2__media media media--wide" data-rv="clip">
+        <img class="par" data-speed="0.05" src="assets/img/editorial/poster-range.jpg" alt="DI Bag House range: ladies premium bags, carry bags, wallets and suitcases">
+      </div>
+      <div>
+        <p class="kicker" data-rv="up">Why us</p>
+        <h2 class="h-lg split">Your style, our priority.</h2>
+        <p class="lede" data-rv="up" data-delay=".1" style="margin-top:20px">
+          That line is on our shop front, and it decides how we work. We would rather you leave with
+          the right bag than the most expensive one &mdash; which is why we will happily tell you when
+          something does not suit what you carry.
+        </p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step" data-rv="up"><h3>Ladies bags only</h3><p>Bags, wallets and suitcases for women. One focus, so we know our stock properly.</p></div>
+      <div class="step" data-rv="up" data-delay=".08"><h3>Try before you buy</h3><p>Come to Synergy Road, load a bag with your own things, and walk around the shop with it.</p></div>
+      <div class="step" data-rv="up" data-delay=".16"><h3>Answered by a person</h3><p>WhatsApp messages are answered by someone standing in the shop, not an auto-reply.</p></div>
+      <div class="step" data-rv="up" data-delay=".24"><h3>All Nepal delivery</h3><p>Inside Chitwan or anywhere in the country &mdash; we confirm the charge before you pay.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head center">
+      <p class="kicker center" data-rv="up">Ordering</p>
+      <h2 class="h-lg split" style="text-align:center">Three taps and a WhatsApp message.</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-rv="up"><h3>Fill your cart</h3><p>Add any bag from the collection above. Your cart is saved even if you close the page.</p></div>
+      <div class="step" data-rv="up" data-delay=".08"><h3>Add your details</h3><p>Name, phone and delivery address. Takes about twenty seconds.</p></div>
+      <div class="step" data-rv="up" data-delay=".16"><h3>Send on WhatsApp</h3><p>We write the whole order into a message for you. You just press send.</p></div>
+      <div class="step" data-rv="up" data-delay=".24"><h3>We confirm</h3><p>We reply with the price, confirm stock, and arrange delivery or pickup.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:46px" data-rv="up" data-delay=".3">
+      <button class="btn btn--wa js-cart-open" type="button"><span>Open my cart</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="sec" id="lookbook">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker" data-rv="up">Lookbook</p>
+        <h2 class="h-lg split">Straight from our shelves.</h2>
+      </div>
+      <p class="rail-hint" data-rv="up">Tap any image to enlarge</p>
+    </div>
+    <div class="look" id="look"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec--dark">
+  <div class="wrap">
+    <p class="kicker center" data-rv="up">What customers say</p>
+    <div class="revs" data-rv="up" data-delay=".08">
+      <div class="revs__t" id="revTrack"></div>
+    </div>
+    <div class="revs__nav" id="revNav"></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker" data-rv="up">Visit the store</p>
+        <h2 class="h-lg split">Synergy Chowk, Bharatpur-10.</h2>
+      </div>
+    </div>
+    <div class="visit">
+      <div class="vinfo" data-rv="left" style="color:var(--text)">
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><h4>Address</h4><p style="color:var(--muted)" data-store="address"></p>
+            <p style="color:var(--muted);font-size:.88rem">Near Birendra Campus Chowk</p></div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          <div><h4>WhatsApp &amp; phone</h4>
+            <p><a style="color:var(--muted)" data-wa-link href="#" target="_blank" rel="noopener"><span data-store="whatsapp"></span></a></p>
+          </div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <div><h4>Opening hours</h4>
+            <p style="color:var(--muted)">Sunday &ndash; Friday &nbsp;10:00 AM &ndash; 8:00 PM<br>Saturday &nbsp;11:00 AM &ndash; 6:00 PM</p>
+          </div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.4"/><circle cx="16.8" cy="7.2" r="1"/></svg>
+          <div><h4>Follow the new arrivals</h4>
+            <p style="color:var(--muted)">
+              <a href="https://www.instagram.com/di.bag.house/" target="_blank" rel="noopener">Instagram</a> &middot;
+              <a href="https://www.facebook.com/dibagandbaggage/" target="_blank" rel="noopener">Facebook</a> &middot;
+              <a href="https://www.tiktok.com/@di.bag.house" target="_blank" rel="noopener">TikTok</a> &middot;
+              <a href="https://www.threads.com/@di.bag.house" target="_blank" rel="noopener">Threads</a>
+            </p>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn--wa" data-wa-link href="#" target="_blank" rel="noopener"><span>Message us</span></a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Synergy+Chowk,+Bharatpur,+Chitwan,+Nepal" target="_blank" rel="noopener"><span>Get directions</span></a>
+        </div>
+      </div>
+      <div class="map" data-rv="right">
+        <iframe title="DI Bag House location, Synergy Chowk, Bharatpur-10, Chitwan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Synergy%20Chowk%2C%20Bharatpur%2C%20Chitwan%2C%20Nepal&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec--alt" id="faq">
+  <div class="wrap">
+    <div class="sec__head center">
+      <p class="kicker center" data-rv="up">Questions, answered</p>
+      <h2 class="h-lg split" style="text-align:center">Before you order.</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <div class="band__bg"><img class="par" data-speed="0.06" src="assets/img/editorial/poster-offer.jpg" alt=""></div>
+  <div class="band__in wrap">
+    <p class="kicker center" data-rv="up">Ready when you are</p>
+    <h2 class="h-xl split" style="margin-bottom:18px">Pick it. Send it. Carry it.</h2>
+    <p class="lede" data-rv="up" data-delay=".1" style="margin:0 auto 30px;color:rgba(248,245,239,.82)">
+      All Nepal delivery. Festive offer running now &mdash; Flat 15% off.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap" data-rv="up" data-delay=".16">
+      <a class="btn btn--light" href="#shop"><span>Shop the collection</span></a>
+      <a class="btn btn--wa" data-wa-link href="#" target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__top">
+      <div>
+        <img class="ft__logo" src="assets/img/brand/logo-full-alpha.png" alt="DI Bag &amp; Baggage House">
+        <p style="max-width:34ch">Ladies premium bags, carry bags, wallets and suitcases. Synergy Road, Bharatpur-10, Chitwan.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">All bags</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#" class="js-cart-open">Your cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Store</h4>
+        <ul>
+          <li><a href="#craft">Why us</a></li>
+          <li><a href="#visit">Visit &amp; directions</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a data-wa-link href="#" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/di.bag.house/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/dibagandbaggage/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@di.bag.house" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.threads.com/@di.bag.house" target="_blank" rel="noopener">Threads</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>&copy; <span data-year></span> DI Bag &amp; Baggage House, Bharatpur-10, Chitwan.</span>
+      <span data-store="whatsapp"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATERS -->
+<div class="float">
+  <a class="fwa" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="pulse"></span>
+    <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.1 19.8L3 29l6.4-1.8A13 13 0 1 0 16 3Zm7.1 18.3c-.3.9-1.7 1.7-2.4 1.8-.6.1-1.4.1-2.3-.1a19 19 0 0 1-7.6-6.6c-.6-.8-1.5-2.3-1.5-3.8s.8-2.3 1.1-2.6c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.6c.1.2.2.5 0 .8l-.4.6-.6.6c-.2.2-.4.4-.2.8a11.7 11.7 0 0 0 5.4 4.7c.4.2.6.2.8-.1l1.1-1.3c.3-.3.5-.2.8-.1l2.5 1.2c.4.2.6.3.7.4.1.3.1.8-.2 1.6Z"/></svg>
+  </a>
+  <button class="ftop" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+
+<!-- CART DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+  <div class="cart__hd">
+    <div><h2>Your cart</h2><small id="cartCount">0 items</small></div>
+    <button class="icbtn js-cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-steps"><i class="on"></i><i></i><i></i></div>
+  <div class="cart__body" id="cartBody"></div>
+  <div class="cart__ft" id="cartFoot" hidden>
+    <div class="cart__row"><span>Subtotal</span><span id="cartSub">—</span></div>
+    <div class="cart__row"><span>Delivery</span><span>Confirmed on WhatsApp</span></div>
+    <div class="cart__row total"><span>Total</span><b id="cartTotal">—</b></div>
+
+    <div class="fld">
+      <label for="ordName">Your name *</label>
+      <input id="ordName" type="text" autocomplete="name" placeholder="e.g. Sushmita Gurung">
+      <span class="fld__err">Please tell us your name</span>
+    </div>
+    <div class="fld">
+      <label for="ordPhone">Phone number *</label>
+      <input id="ordPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98XXXXXXXX">
+      <span class="fld__err">Please enter a valid phone number</span>
+    </div>
+    <div class="fld">
+      <label for="ordArea">Delivery area</label>
+      <select id="ordArea">
+        <option>Bharatpur, Chitwan</option>
+        <option>Narayangarh, Chitwan</option>
+        <option>Elsewhere in Chitwan</option>
+        <option>Outside Chitwan (All Nepal delivery)</option>
+        <option>I will collect from the store</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label for="ordAddr">Address / landmark *</label>
+      <textarea id="ordAddr" placeholder="Tole, ward number, nearest landmark"></textarea>
+      <span class="fld__err">We need an address to deliver</span>
+    </div>
+    <div class="fld">
+      <label for="ordNote">Note (optional)</label>
+      <textarea id="ordNote" placeholder="Gift wrap, preferred colour, delivery time…"></textarea>
+    </div>
+
+    <button class="btn btn--wa btn--block" id="sendWa" type="button"><span>Send order on WhatsApp</span></button>
+    <p class="cart__note">Nothing is charged here. Your order opens as a WhatsApp message to the shop — we reply with the price, confirm stock and arrange delivery before you pay.</p>
+  </div>
+</aside>
+
+<!-- QUICK VIEW -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="modal__box" id="modalBody"></div>
+  <button class="modal__x" aria-label="Close">&times;</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lbox__x" aria-label="Close">&times;</button>
+  <button class="lbox__nav lbox__prev" aria-label="Previous">&#8249;</button>
+  <img id="lboxImg" src="" alt="">
+  <button class="lbox__nav lbox__next" aria-label="Next">&#8250;</button>
+  <p class="lbox__cap" id="lboxCap"></p>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
