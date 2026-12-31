@@ -41,11 +41,14 @@
 
 /* 2. BASE ================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
+/* nothing may push the page wider than the screen */
+img,svg,video,iframe{max-width:100%}
 body{
   margin:0;background:var(--cream);color:var(--text);
   font-family:var(--ff-body);font-size:16px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
 body.is-locked{overflow:hidden}
 img{max-width:100%;display:block}
@@ -199,73 +202,7 @@ body.menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
 .mnav a:hover{color:var(--brass)}
 .mnav__foot{margin-top:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);display:grid;gap:8px}
 
-/* 5. HERO ================================================================== */
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--ink);color:var(--cream)}
-.hero__slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s var(--ease),visibility 1.1s}
-.slide.on{opacity:1;visibility:visible}
-/* Backdrop: the same photo, blurred. Keeps a low-resolution source looking
-   intentional instead of stretched. The sharp copy sits in .hero__shot. */
-.slide__img{position:absolute;inset:0;overflow:hidden}
-.slide__img img{
-  width:100%;height:100%;object-fit:cover;transform:scale(1.25);
-  filter:blur(30px) saturate(1.25) brightness(.5);
-}
-.slide.on .slide__img img{animation:kb 11s linear forwards}
-@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.34)}}
-.slide__img::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(105deg,rgba(11,19,16,.9) 0%,rgba(11,19,16,.68) 46%,rgba(11,19,16,.45) 100%);
-}
-.hero__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(26px,5vw,72px);align-items:center;width:100%}
-.hero__shot{
-  margin:0;position:relative;aspect-ratio:3/4;max-height:64svh;justify-self:end;width:100%;
-  max-width:420px;overflow:hidden;border-radius:6px;
-  box-shadow:0 60px 100px -46px rgba(0,0,0,.9),0 0 0 1px rgba(248,245,239,.14);
-  opacity:0;transform:translateY(42px) scale(.95);
-  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
-}
-.slide.on .hero__shot{opacity:1;transform:none;transition-delay:.25s}
-.hero__shot img{width:100%;height:100%;object-fit:cover}
-.hero__shot figcaption{
-  position:absolute;left:0;right:0;bottom:0;padding:34px 18px 15px;color:var(--cream);
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  background:linear-gradient(to top,rgba(11,19,16,.9),transparent);
-}
-.hero__body{position:relative;z-index:3;height:100%;display:flex;align-items:center;padding-top:var(--header-h)}
-.hero__txt{max-width:640px}
-.hero h1{margin:0 0 22px;font-size:clamp(2.6rem,8.2vw,6.4rem);line-height:.98;letter-spacing:-.025em}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln>span{display:block;transform:translateY(102%);transition:transform 1s var(--ease)}
-.slide.on h1 .ln>span{transform:translateY(0)}
-.slide.on h1 .ln:nth-child(2)>span{transition-delay:.09s}
-.slide.on h1 .ln:nth-child(3)>span{transition-delay:.18s}
-.slide .kicker,.slide__lede,.slide__cta{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.slide.on .kicker{opacity:1;transform:none;transition-delay:.15s}
-.slide.on .slide__lede{opacity:1;transform:none;transition-delay:.42s}
-.slide.on .slide__cta{opacity:1;transform:none;transition-delay:.56s}
-.slide__lede{font-size:clamp(1rem,1.5vw,1.18rem);color:rgba(247,242,234,.82);max-width:50ch;margin-bottom:34px}
-.slide__cta{display:flex;flex-wrap:wrap;gap:14px}
-
-.hero__ui{
-  position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 var(--gut) 30px;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-}
-.hero__dots{display:flex;gap:10px;align-items:center}
-.hero__dots button{width:44px;height:3px;background:rgba(247,242,234,.26);position:relative;overflow:hidden;border-radius:2px}
-.hero__dots button i{position:absolute;inset:0;background:var(--brass);transform:scaleX(0);transform-origin:0 50%}
-.hero__dots button.on i{animation:dotFill 7s linear forwards}
-@keyframes dotFill{to{transform:scaleX(1)}}
-.hero__count{font-size:12px;letter-spacing:.2em;color:rgba(247,242,234,.65);font-variant-numeric:tabular-nums}
-.hero__count b{color:var(--cream);font-size:22px;font-family:var(--ff-display);font-weight:500}
-.scrollcue{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,242,234,.6)}
-.scrollcue i{width:1px;height:46px;background:rgba(247,242,234,.3);position:relative;overflow:hidden}
-.scrollcue i::after{content:'';position:absolute;inset:0;background:var(--brass);animation:cue 2.1s var(--ease-io) infinite}
-@keyframes cue{0%{transform:translateY(-100%)}50%,100%{transform:translateY(100%)}}
-.hero__thumbs{display:flex;gap:10px}
-.hero__thumbs button{width:62px;height:46px;overflow:hidden;border-radius:3px;opacity:.42;transition:opacity .4s,transform .4s var(--ease)}
-.hero__thumbs button img{width:100%;height:100%;object-fit:cover}
-.hero__thumbs button.on,.hero__thumbs button:hover{opacity:1;transform:translateY(-4px)}
+/* 5. HERO — see motion.css (.chap). The old .hero markup is gone. */
 
 /* Marquee ------------------------------------------------------------------ */
 .marq{background:var(--ink-2);color:var(--cream);padding:16px 0;overflow:hidden;border-block:1px solid var(--line-d)}
@@ -612,8 +549,6 @@ body.menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
   .stats{grid-template-columns:repeat(2,1fr)}
   .modal__box{grid-template-columns:1fr;max-height:92svh}
   .modal__media img{min-height:260px;max-height:42svh}
-  .hero__thumbs{display:none}
-  .hero__ui{flex-direction:column;align-items:flex-start;gap:16px}
 }
 @media (max-width:600px){
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
@@ -683,8 +618,4 @@ body.has-annc .mnav{padding-top:calc(var(--header-h) + var(--annc-h,40px))}
 .offerline b{color:var(--orange)}
 
 @media (max-width:900px){
-  .hero__grid{grid-template-columns:1fr}
-  .hero__shot{display:none}
-  .slide__img img{filter:blur(9px) saturate(1.2) brightness(.44);transform:scale(1.12)}
-  .slide.on .slide__img img{animation:none}
 }

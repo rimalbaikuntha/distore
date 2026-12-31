@@ -37,6 +37,7 @@
   background-size:26px 26px;
 }
 
+.chap__inner>*,.chap__txt>*{min-width:0}
 .chap__inner{
   position:relative;z-index:3;width:100%;
   display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:center;
@@ -85,7 +86,9 @@
 /* 2. MEGA TYPE ============================================================= */
 .mega{
   font-family:var(--ff-display);font-weight:600;
-  font-size:min(8.4vw,15.5vh);line-height:.9;letter-spacing:-.04em;
+  /* capped in px as well, so the headline never outgrows its column
+     on wide monitors where the content wrapper stops growing */
+  font-size:min(6.2vw,12vh,92px);line-height:.9;letter-spacing:-.04em;
   margin:0 0 22px;text-wrap:balance;
 }
 .mega .ln{display:block;overflow:hidden}
@@ -162,7 +165,7 @@
 .dock-wa small{opacity:.78;font-size:11px;font-weight:500}
 body.menu-open .dock,body.cart-open .dock{transform:translateX(-50%) translateY(calc(100% + 40px))}
 
-@media (max-width:860px){
+@media (max-width:900px){
   .dock{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
     transform:translateY(calc(100% + 28px));display:grid;gap:8px;padding:8px;border-radius:24px}
   .dock.up{transform:translateY(0)}
@@ -222,7 +225,7 @@ body.menu-open .dock,body.cart-open .dock{transform:translateX(-50%) translateY(
   position:absolute;left:0;right:0;z-index:0;pointer-events:none;
   display:flex;justify-content:center;
 }
-.trail svg{display:block;overflow:visible}
+.trail svg{display:block;overflow:hidden}
 .trail__ghost{fill:none;stroke:var(--green);stroke-width:2;opacity:.1;stroke-linecap:round}
 .trail__line{
   fill:none;stroke:url(#trailGrad);stroke-width:2.6;stroke-linecap:round;
@@ -238,7 +241,7 @@ body.menu-open .dock,body.cart-open .dock{transform:translateX(-50%) translateY(
 .trail__bag-i{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* the line is decoration: keep it out of the way on small screens */
-@media (max-width:620px){
+@media (max-width:600px){
   .trail__ghost,.trail__line{stroke-width:2}
   .trail__ghost{opacity:.07}
 }
@@ -246,7 +249,7 @@ body.menu-open .dock,body.cart-open .dock{transform:translateX(-50%) translateY(
 
 
 /* 10. MOBILE =============================================================== */
-@media (max-width:860px){
+@media (max-width:900px){
   /* a phone should not have to scroll five full screens to pass the hero */
   .chap{--chh:62svh}
   .chap .stick{align-items:center}
@@ -297,3 +300,29 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   .card:hover .card__media{transform:none}
   .media:hover img,.rail__card:hover img{transform:none}
 }
+
+/* 11. SMALL PHONES (S24 Ultra ≈ 412px, iPhone ≈ 390px) ===================== */
+@media (max-width:480px){
+  :root{--gut:16px}
+  .mega{font-size:min(11.5vw,7.4vh);letter-spacing:-.03em}
+  .chap__kicker{font-size:10px;letter-spacing:.2em;margin-bottom:14px}
+  .chap__lede{font-size:.94rem;max-width:30ch;margin-bottom:18px}
+  .chap__shot{max-height:26svh;aspect-ratio:16/9}
+  .chap__cta{gap:10px}
+  .chap__cta .btn{padding:14px 18px;font-size:11px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card__name{font-size:.94rem}
+  .card__cat{font-size:9px;letter-spacing:.14em}
+  .sec__head{gap:18px}
+  .dock-jars button{width:48px}
+  .dock-wa{padding:0 12px}
+  .dock-wa b{font-size:12px}
+  .brand__t b{font-size:1rem}
+  .brand__t em{font-size:7.5px}
+  .brand img{height:28px}
+}
+
+/* Anything that could out-run the viewport is explicitly contained. */
+.wrap,.sec,.chap__inner,.grid,.look,.steps,.visit,.ft__top,.stats{min-width:0;max-width:100%}
+.marq,.rail,.revs,.dock-jars{max-width:100vw}
+.card__name,.card__blurb,.ci h4,.mega,.chap__lede{overflow-wrap:anywhere}

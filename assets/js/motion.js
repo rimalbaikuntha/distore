@@ -323,9 +323,11 @@
       var r = el.getBoundingClientRect();
       var cy = r.top + window.pageYOffset + el.offsetHeight / 2 - top;
       var side = i % 2 === 0 ? 1 : -1;
-      var amp = W < 620 ? 0.24 : narrow ? 0.30 : 0.40;
+      var amp = W < 600 ? 0.22 : narrow ? 0.28 : 0.38;
       var x = W / 2 + side * W * amp;
-      return { x: clamp(x, 26, W - 26), y: cy };
+      // keep the whole bag badge (plus its shadow) inside the SVG box
+      var edge = 34 * bagScale + 16;
+      return { x: clamp(x, edge, W - edge), y: cy };
     });
     // lead-in and lead-out so the line does not start or stop abruptly
     pts.unshift({ x: W / 2, y: 0 });
